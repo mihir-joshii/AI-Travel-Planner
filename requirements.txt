@@ -1,0 +1,8 @@
+# Core Web Application
+streamlit>=1.36.0
+
+# Data Processing
+pandas>=2.0.0
+
+# Visualization
+matplotlib>=3.7.0
