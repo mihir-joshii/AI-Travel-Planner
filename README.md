@@ -1,195 +1,98 @@
 # ✈️ AI Travel Planner
 
-An intelligent, rule-based travel planning application that generates personalized travel itineraries based on destination, travel interests, budget, number of travellers, and dietary preferences.
-
-The application uses **Artificial Intelligence concepts, particularly Intelligent Agents and Symbolic AI**, to recommend tourist attractions, organize day-wise itineraries, estimate travel expenses, and suggest regional cuisines across Indian destinations.
-
----
+An intelligent, rule-based travel planning application that generates personalized travel itineraries, recommends tourist attractions, suggests regional cuisine, and estimates trip expenses based on user preferences and budget.
 
 ## 📌 Project Overview
 
-Planning a trip involves selecting destinations, finding suitable attractions, managing expenses, and exploring local food options.
+Planning a trip involves researching destinations, selecting tourist attractions, finding regional food, estimating expenses, and organizing activities according to available time and budget.
 
-The AI Travel Planner simplifies this process through a rule-based intelligent agent that evaluates user preferences and generates a structured travel plan.
+**AI Travel Planner** simplifies this process using Python, Streamlit, and a Rule-Based Intelligent Agent based on Symbolic AI.
 
-The system uses a unified CSV dataset as its knowledge base and applies predefined condition-action rules to generate explainable recommendations.
+Users can enter their destination, travel interests, trip duration, budget, number of travellers, and dietary preferences. Based on these inputs, the application generates suitable attraction recommendations, a day-wise itinerary, regional food suggestions, and an estimated budget.
 
-## 🎯 Project Objectives
+The application also provides visual representations of expenses to help users understand and compare their estimated trip costs with their available budget.
 
-- Generate personalized travel recommendations based on user preferences.
-- Recommend tourist attractions according to destination and interests.
-- Create organized day-wise travel itineraries.
-- Estimate trip expenses based on the number of travellers and travel duration.
-- Suggest regional cuisines based on destination and dietary preferences.
-- Demonstrate the practical implementation of Intelligent Agents and Symbolic AI.
+## 🎯 Objectives
 
----
+- Generate personalized, day-wise travel itineraries.
+- Recommend tourist attractions based on user preferences.
+- Suggest regional cuisine according to destination and dietary preferences.
+- Estimate expenses for attractions, food, accommodation, and local transportation.
+- Compare estimated expenses with the user's travel budget.
+- Display expense distribution and budget comparison through charts.
+- Provide an interactive and user-friendly travel planning interface.
 
 ## ✨ Key Features
 
-### 1. Personalized Travel Recommendations
-- Select destinations from the available Indian cities.
-- Choose travel interests such as historical places, spirituality, nature, wildlife, and entertainment.
-- Filter attractions based on entrance fees and budget.
-- Rank recommendations according to ratings.
+### 1. Personalized Travel Planning
+Users can specify their destination, trip duration, number of travellers, budget, interests, and dietary preferences.
 
-### 2. Intelligent Day-Wise Itinerary
-- Automatically generates a structured travel schedule.
-- Organizes activities into Morning, Afternoon, and Evening.
-- Supports multiple travel days.
-- Avoids duplicate attraction recommendations.
+### 2. Tourist Attraction Recommendations
+Recommends suitable tourist attractions based on user preferences, entrance fees, and ratings.
 
-### 3. Budget Estimation
-Calculates estimated travel expenses using:
-
-| Expense Category | Calculation |
-|---|---|
-| Entrance Fees | Attraction fees × Number of travellers |
-| Food | ₹500 per person per day |
-| Hotel | ₹1,500 per room per night |
-| Local Transport | ₹300 per person per day |
-
-The application also displays the estimated total expenditure and remaining budget.
+### 3. Day-Wise Itinerary Generation
+Organizes recommended attractions into a structured itinerary according to the selected trip duration.
 
 ### 4. Regional Food Recommendations
-- Suggests regional dishes based on the destination state.
-- Supports Vegetarian and Non-Vegetarian preferences.
-- Displays cuisine information, including ingredients and flavor profiles.
+Suggests regional dishes based on the destination and dietary preferences.
 
-### 5. Explainable AI
-- Displays the decision-making process behind recommendations.
-- Explains destination matching, interest filtering, budget checking, and rating-based ranking.
-- Uses transparent condition-action rules instead of black-box predictions.
+### 5. Budget Estimation
+Calculates estimated expenses, including:
+- Attraction entrance fees
+- Food expenses
+- Accommodation expenses
+- Local transportation expenses
 
-### 6. Data Visualization
-Uses Matplotlib to display budget-related visualizations and expense breakdowns.
+### 6. Budget Visualization
+Uses Matplotlib to display expense distribution and budget comparison charts.
 
----
+### 7. Explainable Recommendations
+Uses predefined condition-action rules to determine why particular attractions and travel options are recommended.
 
-## 🧠 Artificial Intelligence Concepts Used
+## 🧠 AI Approach
 
-This project demonstrates the following AI concepts:
+The project uses **Symbolic AI through a Rule-Based Intelligent Agent**.
 
-**1. Intelligent Agents**
+The system follows deterministic condition-action rules to process user preferences and generate recommendations.
 
-An intelligent agent receives information about its environment, processes the input, and performs appropriate actions to achieve a goal.
+The general workflow is:
 
-In this project:
-- Percepts: Destination, budget, interests, travel duration, number of travellers, and dietary preferences.
-- Agent: Rule-based decision-making system.
-- Actions: Attraction recommendations, itinerary generation, budget estimation, and food suggestions.
+1. Accept travel preferences from the user.
+2. Load the unified travel dataset.
+3. Filter attractions and cuisine records according to user inputs.
+4. Apply predefined rules to identify suitable recommendations.
+5. Generate a day-wise travel itinerary.
+6. Calculate estimated travel expenses.
+7. Display recommendations, itinerary details, and budget visualizations.
 
-**2. Symbolic AI**
+The system does not train a machine learning or deep learning model. It demonstrates the working of a rule-based intelligent agent.
 
-The application uses predefined rules and logical conditions to make decisions.
+## 📊 Dataset
 
-**3. Rule-Based System**
+The application uses a unified CSV dataset named:
 
-The recommendation engine follows four primary rules:
+`travel_planner_unified.csv`
 
-| Rule | Description |
+| Property | Details |
 |---|---|
-| Rule 1 | Filter attractions according to the selected destination. |
-| Rule 2 | Match attractions with the selected travel interest. |
-| Rule 3 | Check attraction affordability according to the budget. |
-| Rule 4 | Rank attractions based on ratings. |
+| Dataset Name | Travel Planner Unified |
+| Source | Kaggle |
+| Format | CSV |
+| Records | 2,210 |
+| Features | 28 columns |
+| File Size | Approximately 0.50 MB |
 
-**4. Rational Agent**
+The dataset contains information related to tourist attractions, regional cuisine, travel plans, and routes across India.
 
-The system selects suitable attractions by considering user preferences, affordability, and attraction ratings.
+Some important dataset attributes include:
 
-**5. Explainable AI**
-
-The system provides understandable explanations for its recommendation decisions.
-
----
-
-## 🏗️ System Architecture
-
-```text
-              USER INPUT
-                   |
-                   |
-     Destination, Budget, Interests,
-       Duration, Travellers, Diet
-                   |
-                   |
-                   v
-          INTELLIGENT AGENT
-                   |
-                   |
-       Unified CSV Knowledge Base
-                   |
-                   |
-          RULE-BASED ENGINE
-                   |
-        +----------+----------+
-        |          |          |
-        v          v          v
-    Destination  Interest   Budget
-     Filtering   Matching   Checking
-        |          |          |
-        +----------+----------+
-                   |
-                   v
-           Rating-Based Ranking
-                   |
-                   v
-          TRAVEL PLAN GENERATION
-                   |
-       +-----------+-----------+
-       |           |           |
-       v           v           v
-    Attractions Itinerary  Budget
-       |           |       Estimation
-       |           |           |
-       +-----------+-----------+
-                   |
-                   v
-          REGIONAL FOOD SUGGESTIONS
-                   |
-                   v
-            FINAL TRAVEL PLAN
-```
-
----
-
-## 📊 Dataset Information
-
-The application uses a unified dataset:
-
-**File:** `travel_planner_unified.csv`
-
-The dataset contains 2,210 records organized into different record types.
-
-| Record Type | Number of Records |
-|---|---:|
-| Tourist Attractions | 406 |
-| Regional Cuisines | 271 |
-| Travel Plans | 1,025 |
-| Routes | 508 |
-| **Total** | **2,210** |
-
-The application primarily uses the attraction and cuisine records.
-
-**Attraction information includes:**
-- Attraction name
-- City and state
-- Category
-- Rating
-- Entrance fee
-- Visiting duration
-- Weekly closing day
-
-**Cuisine information includes:**
-- Dish name
-- State
-- Dietary preference
-- Course
-- Flavor profile
-- Ingredients
-
----
+- Attraction and destination names
+- City, state, and region
+- Categories and ratings
+- Entrance fees and visiting duration
+- Dietary preferences
+- Regional dishes and ingredients
+- Transportation and accommodation information
 
 ## 🛠️ Technologies Used
 
@@ -197,186 +100,139 @@ The application primarily uses the attraction and cuisine records.
 |---|---|
 | Python | Core programming language |
 | Streamlit | Interactive web application |
-| Pandas | Dataset loading and processing |
-| Matplotlib | Data visualization |
-| Jupyter Notebook | Development and demonstration |
+| Pandas | Dataset loading, filtering, and processing |
+| Matplotlib | Expense visualization |
+| Jupyter Notebook | Data exploration and project implementation |
 | CSV | Dataset storage |
 
-### Python Libraries
+## 📸 Application Screenshots
 
-- `streamlit`
-- `pandas`
-- `matplotlib`
-- `math` (Python Standard Library)
+### 1. Main Dashboard
+Displays the travel planning interface and user preference inputs.
 
----
+![Main Dashboard](screenshots/dashboard.png)
 
-## 📂 Project Structure
+### 2. Recommended Attractions
+Displays tourist attractions recommended according to the selected preferences.
+
+![Recommended Attractions](screenshots/recommendations.png)
+
+### 3. Day-Wise Travel Itinerary
+Displays the generated travel itinerary organized by day.
+
+![Day-Wise Itinerary](screenshots/itinerary.png)
+
+### 4. Estimated Trip Budget
+Displays the estimated expenses and overall budget summary.
+
+![Budget Summary](screenshots/budget-summary.png)
+
+### 5. Food Recommendations and Expense Charts
+Displays regional food suggestions and visual representations of travel expenses.
+
+![Food Recommendations and Expense Charts](screenshots/food-recommendations.png)
+
+## 📁 Project Structure
 
 ```text
 AI-Travel-Planner/
 │
+├── screenshots/
+│   ├── dashboard.png
+│   ├── recommendations.png
+│   ├── itinerary.png
+│   ├── budget-summary.png
+│   └── food-recommendations.png
+│
 ├── Docs/
 │   └── AI Travel Planner DOCS.pdf
 │
-├── AI_Travel_Planner.ipynb
-│
 ├── app.py
-│
+├── AI_Travel_Planner.ipynb
 ├── travel_planner_unified.csv
-│
 ├── requirements.txt
-│
-├── .gitignore
-│
-└── README.md
+├── README.md
+└── .gitignore
 ```
-
-| File | Description |
-|---|---|
-| `app.py` | Main Streamlit application |
-| `AI_Travel_Planner.ipynb` | Jupyter Notebook implementation |
-| `travel_planner_unified.csv` | Unified travel dataset |
-| `requirements.txt` | Required Python dependencies |
-| `Docs/` | Project documentation |
-| `.gitignore` | Files excluded from Git tracking |
-| `README.md` | Project overview and documentation |
-
----
 
 ## ⚙️ Installation and Setup
 
-### Prerequisites
+Follow these steps to run the project locally.
 
-Make sure you have installed:
-
-- Python 3.9 or above
-- Git
-- A code editor such as VS Code (optional)
-
-### Step 1: Clone the Repository
-
-Open Command Prompt or Terminal and execute:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/mihir-joshii/AI-Travel-Planner.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### 2. Navigate to the Project Directory
 
 ```bash
 cd AI-Travel-Planner
 ```
 
-### Step 3: Create a Virtual Environment
+### 3. Create a Virtual Environment (Recommended)
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
-### Step 4: Activate the Virtual Environment
+### 4. Activate the Virtual Environment
 
 **Windows:**
 
 ```bash
-venv\Scripts\activate
+.venv\Scripts\activate
 ```
 
-**macOS / Linux:**
-
-```bash
-source venv/bin/activate
-```
-
-### Step 5: Install Dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## ▶️ Running the Application
-
-### Run the Streamlit Web Application
-
-Execute:
+### 6. Run the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your default browser.
+The application will open in your default browser. If it does not open automatically, visit:
 
-If it doesn't open automatically, visit:
+`http://localhost:8501`
 
-```text
-http://localhost:8501
-```
+## 📓 Jupyter Notebook
 
-### Using the Application
+The repository also includes:
 
-1. Select your destination city.
-2. Enter the number of travel days.
-3. Set your total travel budget in INR.
-4. Select your preferred travel activities.
-5. Enter the number of travellers.
-6. Choose your dietary preference.
-7. Click **Generate Travel Plan**.
+`AI_Travel_Planner.ipynb`
 
-The application generates:
-- Recommended tourist attractions.
-- Day-wise travel itinerary.
-- Estimated travel expenses.
-- Budget breakdown and visualizations.
-- Regional food recommendations.
-- AI decision-making explanations.
+The notebook demonstrates the project implementation and related data-processing steps.
 
----
+It can be opened using Jupyter Notebook or JupyterLab.
 
-## 📓 Running the Jupyter Notebook
+## ⚠️ Limitations and Disclaimer
 
-The project also includes a Jupyter Notebook demonstrating the underlying implementation.
-
-Launch Jupyter Notebook:
-
-```bash
-jupyter notebook AI_Travel_Planner.ipynb
-```
-
-Open the notebook and execute the cells sequentially.
-
----
-
-## ⚠️ Project Limitations
-
-- Recommendations are limited to the available dataset.
-- Attraction ratings and entrance fees depend on the stored dataset.
-- Food, hotel, and transportation costs are estimated using predefined values.
-- The application does not fetch real-time hotel prices, transportation fares, or attraction information.
-- The recommendation engine uses deterministic rule-based logic rather than Machine Learning or Deep Learning models.
-
----
+- This project is developed for educational purposes.
+- It is not a real-time travel booking or navigation system.
+- Recommendations depend on the available dataset and predefined rules.
+- Estimated expenses are based on dataset information and predefined assumptions.
+- Actual travel costs, availability, and conditions may vary.
 
 ## 🚀 Future Enhancements
 
-- Integrate real-time weather information.
-- Add interactive maps and route visualization.
-- Integrate live hotel and transportation pricing.
-- Expand the tourist attraction dataset.
-- Introduce more advanced recommendation techniques.
-- Add multilingual support.
-
----
+- Integration with real-time weather information.
+- Integration with live maps and route services.
+- Real-time hotel and transportation price information.
+- More advanced personalization options.
+- Integration with travel booking platforms.
 
 ## 👨‍💻 Author
 
 **Mihir Joshi**
 
-GitHub: [@mihir-joshii](https://github.com/mihir-joshii)
+- GitHub: [mihir-joshii](https://github.com/mihir-joshii)
 
 ---
 
-## 📄 License
-
-This project is available for educational and learning purposes.
+⭐ If you find this project interesting, consider giving the repository a star!
